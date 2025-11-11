@@ -1,8 +1,10 @@
-import { useRef } from 'react';
-import ShareButtons from './ShareButtons';
+import { useRef, useState } from 'react';
+import html2canvas from 'html2canvas';
 
 const ResultCard = ({ result, onRetake, isGenerating }) => {
   const resultCardRef = useRef(null);
+  const [isSharing, setIsSharing] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   const getDeluluEmoji = (percentage) => {
     if (percentage < 20) return '🧠';
@@ -10,6 +12,57 @@ const ResultCard = ({ result, onRetake, isGenerating }) => {
     if (percentage < 60) return '😅';
     if (percentage < 80) return '😭💘';
     return '🚩💀';
+  };
+
+  const shareText = `I'm ${result?.percentage}% Delulu! 😭💘\n\n${result?.text}\n\nTake the quiz and find out how delulu YOU are! 💕\n\n${window.location.href}`;
+
+  const handleShare = async () => {
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: 'How Delulu Are You?',
+          text: shareText
+        });
+      } catch (err) {
+        // User cancelled or error
+        copyToClipboard();
+      }
+    } else {
+      copyToClipboard();
+    }
+  };
+
+  const copyToClipboard = async () => {
+    try {
+      await navigator.clipboard.writeText(shareText);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch (error) {
+      console.error('Failed to copy:', error);
+    }
+  };
+
+  const downloadScreenshot = async () => {
+    if (!resultCardRef.current) return;
+    
+    try {
+      setIsSharing(true);
+      const canvas = await html2canvas(resultCardRef.current, {
+        backgroundColor: '#fdf2f8',
+        scale: 2,
+        logging: false,
+        useCORS: true
+      });
+      
+      const link = document.createElement('a');
+      link.download = `delulu-result-${result.percentage}percent.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    } catch (error) {
+      console.error('Error capturing screenshot:', error);
+    } finally {
+      setIsSharing(false);
+    }
   };
 
   if (isGenerating) {
@@ -77,15 +130,32 @@ const ResultCard = ({ result, onRetake, isGenerating }) => {
             </div>
           </div>
 
-          {/* AI Generated Result Text */}
+          {/* AI Generated Result Text - Smaller Size, More Content */}
           <div className="bg-gradient-to-r from-pink-50 via-pink-50/50 to-lavender-50 rounded-2xl p-5 sm:p-6 md:p-8 border-2 border-pink-200 shadow-inner">
-            <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-gray-800 leading-relaxed">
+            <p className="text-sm sm:text-base md:text-lg text-gray-800 leading-relaxed">
               {result.text}
             </p>
           </div>
 
           {/* Action Buttons */}
           <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 pt-2">
+            <button
+              onClick={handleShare}
+              className="flex-1 bg-gradient-to-r from-pink-500 via-pink-400 to-lavender-500 text-white font-bold py-4 sm:py-5 px-6 sm:px-8 rounded-2xl text-base sm:text-lg romantic-glow romantic-glow-hover transform transition-all duration-300 active:scale-95 touch-manipulation"
+            >
+              <span className="flex items-center justify-center gap-2">
+                {copied ? (
+                  <>
+                    <span>✅ Copied!</span>
+                  </>
+                ) : (
+                  <>
+                    <span>📤 Share Result</span>
+                    <span className="text-xl">💕</span>
+                  </>
+                )}
+              </span>
+            </button>
             <button
               onClick={onRetake}
               className="flex-1 bg-white border-2 border-pink-300 text-pink-600 font-bold py-4 sm:py-5 px-6 sm:px-8 rounded-2xl text-base sm:text-lg hover:bg-pink-50 active:bg-pink-100 transform transition-all duration-300 active:scale-95 touch-manipulation"
@@ -96,14 +166,33 @@ const ResultCard = ({ result, onRetake, isGenerating }) => {
               </span>
             </button>
           </div>
-        </div>
 
-        {/* Share Buttons Section */}
-        <div className="bg-white/90 backdrop-blur-xl rounded-3xl p-6 sm:p-8 shadow-xl border-2 border-pink-200/50">
-          <ShareButtons result={result} resultCardRef={resultCardRef} />
+          {/* Download Screenshot Button */}
+          <button
+            onClick={downloadScreenshot}
+            disabled={isSharing}
+            className="w-full bg-gradient-to-r from-pink-400 to-lavender-400 hover:from-pink-500 hover:to-lavender-500 text-white font-bold py-3 sm:py-4 px-6 rounded-2xl text-sm sm:text-base transform transition-all duration-300 hover:scale-105 active:scale-95 shadow-lg hover:shadow-xl disabled:opacity-50 touch-manipulation flex items-center justify-center gap-2"
+          >
+            {isSharing ? (
+              <>
+                <span className="animate-spin">💫</span>
+                <span>Creating screenshot...</span>
+              </>
+            ) : (
+              <>
+                <span>📸</span>
+                <span>Download Screenshot</span>
+                <span className="animate-sparkle">✨</span>
+              </>
+            )}
+          </button>
         </div>
 
         <div className="space-y-3">
+          <p className="text-center text-xs sm:text-sm text-gray-500 flex items-center justify-center gap-2 flex-wrap">
+            <span>Share your result and see how delulu your friends are!</span>
+            <span className="animate-sparkle">✨</span>
+          </p>
           <p className="text-center text-xs sm:text-sm text-pink-600 font-medium flex items-center justify-center gap-2 flex-wrap">
             <span className="animate-heartbeat">💕</span>
             <span>Made by</span>
@@ -122,4 +211,3 @@ const ResultCard = ({ result, onRetake, isGenerating }) => {
 };
 
 export default ResultCard;
-

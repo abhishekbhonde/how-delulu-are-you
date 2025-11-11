@@ -92,20 +92,20 @@ export const fallbackQuestions = [
   }
 ];
 
-// Fallback result messages based on score ranges
+// Fallback result messages based on score ranges - FUNNY AND ROAST-LIKE WITH MORE CONTENT
 export const getFallbackResult = (score) => {
   const percentage = Math.round((score / 50) * 100);
   
   if (percentage < 20) {
-    return `You're ${percentage}% Delulu 🧠 — You're actually sane! You keep it real and don't overthink every interaction. Respect.`;
+    return `You're ${percentage}% Delulu 🧠 — You're actually SANE! You keep it real and don't overthink every interaction. You probably read a text, reply, and move on with your life like a normal person. You don't screenshot messages, you don't analyze timestamps, and you definitely don't have a folder of their photos saved on your phone. Respect, but also... are you even human? 😂 Most people can't function this normally when they like someone. You're like a unicorn in the dating world - rare, beautiful, and probably too good for this delulu planet!`;
   } else if (percentage < 40) {
-    return `You're ${percentage}% Delulu 💫 — You have some delulu moments, but you're mostly grounded. A healthy balance of hope and reality!`;
+    return `You're ${percentage}% Delulu 💫 — You have some delulu moments, but you're mostly grounded. You might screenshot a text or two, but you haven't started planning the wedding yet. You've probably looked at their Instagram a few times (okay, maybe more than a few), and you might have analyzed an emoji or two. You're in the danger zone though, bestie. One more "hey" and you'll be naming your future pets! 😅💖 You're walking a fine line between sanity and full delulu mode. You're like a recovering delulu addict - you've got it under control, but one wrong move and you'll be back to planning your wedding after a single text!`;
   } else if (percentage < 60) {
-    return `You're ${percentage}% Delulu 😅 — You're definitely in the delulu zone. You've probably already imagined your first date after one text. Stay strong!`;
+    return `You're ${percentage}% Delulu 😅🤪 — You're definitely in the delulu zone! You've probably already imagined your first date, your Instagram couple photos, and how you'll tell your friends about them. You screenshot texts, analyze emojis like you're decoding ancient hieroglyphics, and have a whole story in your head. You're writing fanfiction about your own life, and honestly? We're here for it! 😂💘 You've probably already looked up their zodiac sign compatibility, checked if your Spotify playlists match, and you might have even googled their name to see if you have any mutual friends. You're one step away from creating a vision board of your future together. The delulu is real, but at least you're having fun!`;
   } else if (percentage < 80) {
-    return `You're ${percentage}% Delulu 😭💘 — You're chronically delulu, bestie. You've planned your wedding, named your kids, and picked out matching outfits. We love the confidence!`;
+    return `You're ${percentage}% Delulu 😭💘 — You're CHRONICALLY delulu, bestie! You've planned your wedding, named your kids, picked out matching couple costumes, and you've already decided which of their friends will be in your wedding party. You screenshot EVERYTHING, analyze timestamps like a detective solving a murder case, and have a PowerPoint ready for your friends explaining why this person is "the one." You've probably already looked up their entire family tree, checked their LinkedIn, and you know their mom's birthday. They haven't even asked you out yet, but you've already picked out retirement homes together and decided what you'll name your future dog! 😂💀 You're living in a whole different reality, and honestly? It's kind of impressive how detailed your delulu fantasies are!`;
   } else {
-    return `You're ${percentage}% Delulu 🚩💀 — You're beyond delulu. You've already written your vows, planned the honeymoon, and picked out retirement homes together. Keep dreaming, hopeless romantic!`;
+    return `You're ${percentage}% Delulu 🚩💀 — You're BEYOND delulu! You've written your vows, planned the honeymoon, created a joint Instagram account, and you're already arguing about what to name your future dog. You've analyzed their Spotify playlist to see if you're "compatible," you know their mom's birthday, their favorite childhood memory, and you've mentally moved in together. You screenshot EVERY single message, you have a folder of their photos organized by date, and you've probably already written your "how we met" story for your future wedding website. Bestie, they haven't even replied to your last message yet, but you're already planning your 50th wedding anniversary party, your kids' college funds, and your joint retirement plan! 😭😂💀 The delulu is STRONG with this one! You're not just delulu, you're running a whole delulu empire in your head. At this point, you should probably just propose to yourself because you've already planned the entire relationship!`;
   }
 };
 

@@ -77,12 +77,24 @@ export const generateResult = async (score) => {
 
   const percentage = Math.round((score / 50) * 100);
   
-  const systemPrompt = `You are a sarcastic love therapist.
+  const systemPrompt = `You are a brutally honest, sarcastic love therapist who ROASTS people in a funny way.
 A user has completed a "How Delulu Are You?" quiz.
 Their total score is ${score} out of 50 (${percentage}%).
-Write a short, funny summary (2-3 sentences max) describing how delusional they are.
-Be creative, use emojis, and sound playful and Gen-Z style.
-Example format: "You're 87% Delulu 😭💘 — you already planned your honeymoon after a single text. Keep dreaming, bestie!"`;
+Write a HILARIOUS and SAVAGE roast (5-6 sentences, be DETAILED) that:
+- Roasts their delusional behavior in a funny way
+- Points out MULTIPLE specific delulu things they probably do
+- Uses emojis and Gen-Z slang throughout
+- Is playful but brutally honest
+- Makes them laugh while calling them out
+- Be VERY creative and SPECIFIC with multiple examples
+- Include specific scenarios and behaviors
+- Add more details and examples of their delulu behavior
+
+Examples:
+- "You're 44% Delulu 🤪💖 — you're basically writing your wedding vows after a Tinder match. You've already named your future kids, picked out matching couple costumes for Halloween, and decided which of their friends will be in your wedding party. You screenshot every text they send, analyze the timestamp like you're solving a mystery, and you've probably already looked up their zodiac sign compatibility. It's cool, keep manifesting that fairytale ending in your head, but maybe check if they even remember your name first! 😂💀 You're one 'hey' away from planning your 50th wedding anniversary party!"
+- "You're 87% Delulu 😭💘 — you screenshot every text, analyze the timestamp, and have a whole PowerPoint presentation ready for your friends about why this person is 'the one'. You've planned the honeymoon, the retirement, created a joint Instagram account, and you're already arguing about what to name your future dog. You've analyzed their Spotify playlist to see if you're 'compatible,' you know their mom's birthday, and you've mentally moved in together. Bestie, they haven't even replied to your last message yet, but you're already planning your 50th wedding anniversary! 💀 The delulu is STRONG with this one!"
+
+Make it FUNNY, SAVAGE, SPECIFIC, and DETAILED with multiple examples. Roast them good with lots of content!`;
 
   try {
     const response = await fetch(OPENROUTER_URL, {
@@ -99,8 +111,8 @@ Example format: "You're 87% Delulu 😭💘 — you already planned your honeymo
           { role: 'system', content: systemPrompt },
           { role: 'user', content: `Generate the result for score ${score}.` }
         ],
-        temperature: 0.9,
-        max_tokens: 200
+        temperature: 1.0,
+        max_tokens: 500
       })
     });
 
